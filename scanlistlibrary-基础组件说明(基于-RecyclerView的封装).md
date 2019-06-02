@@ -4,6 +4,8 @@
  * 瀑布流数据显示封装 （支持下拉刷新与上拉加载更多）
  * 类似拼音上下滑动（整页）切换数据显示（支持下拉刷新与上拉加载更多）
 
+详情使用请查看 [scanlistlibrary](https://github.com/zhaolongs/AndroidBaseLib/tree/master/scanlistlibrary)
+
 ## 2 控件引用 
   
  ```java
