@@ -21,7 +21,7 @@ mScanVideoPlayView = findViewById(R.id.scan_video_play);
 ```
 
 ## 3 基本数据列表
-
+![](https://github.com/zhaolongs/AndroidBaseLib/blob/master/images/scan_text_list.gif)
 ### 3.1 创建适配器
 
 ```java
@@ -63,6 +63,7 @@ public class TextPageScanAdapter extends ScanBaseRecyclerViewAdapter<TestVideoLi
 ```
 
 ## 4 九宫格数据显示封装（支持下拉刷新与上拉加载更多）
+![九宫格数据显示](https://github.com/zhaolongs/AndroidBaseLib/blob/master/images/scan_gird_list.gif)
 
 ### 4.1 创建数据适配器
 
@@ -111,6 +112,7 @@ public class PicGirdPageScanAdapter extends ScanBaseRecyclerViewAdapter<TestVide
 ```
 
 ## 5 瀑布流数据显示封装 （支持下拉刷新与上拉加载更多）
+
 ### 5.1 创建数据适配器
 
 ```java
@@ -162,6 +164,7 @@ public class PicStagerPageScanAdapter extends ScanBaseRecyclerViewAdapter<TestVi
 
 
 ## 6 类似拼音上下滑动（整页）切换数据显示（支持下拉刷新与上拉加载更多）
+![](https://github.com/zhaolongs/AndroidBaseLib/blob/master/images/scan_pic_list_page.gif)
 ### 6.1 创建数据适配器
 ```java
 public class PicPageScanAdapter extends ScanBaseRecyclerViewAdapter<TestVideoListBean> {
