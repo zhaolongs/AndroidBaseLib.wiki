@@ -2,7 +2,7 @@
  * 基本数据列表（支持下拉刷新与上拉加载更多）
  * 九宫格数据显示封装（支持下拉刷新与上拉加载更多）
  * 瀑布流数据显示封装 （支持下拉刷新与上拉加载更多）
- * 类似拼音上下滑动（整页）切换数据显示（支持下拉刷新与上拉加载更多）
+ * 类似抖音上下滑动（整页）切换数据显示（支持下拉刷新与上拉加载更多）
 
 详情使用请查看 [scanlistlibrary](https://github.com/zhaolongs/AndroidBaseLib/tree/master/scanlistlibrary)
 
@@ -25,6 +25,7 @@ mScanVideoPlayView = findViewById(R.id.scan_video_play);
 ## 3 基本数据列表
 ![](https://github.com/zhaolongs/AndroidBaseLib/blob/master/images/scan_text_list.gif)
 ### 3.1 创建适配器
+适配器需要继承于 ScanBaseRecyclerViewAdapter ，并在相应的构造方法中调用 super(context, data, layoutId)方法；参数 data 为列表list数据源，layoutId 为条目显示layout id 
 
 ```java
 public class TextPageScanAdapter extends ScanBaseRecyclerViewAdapter<TestVideoListBean> {
@@ -49,7 +50,7 @@ public class TextPageScanAdapter extends ScanBaseRecyclerViewAdapter<TestVideoLi
 ### 3.2 初使用化显示数据
 
 ```java
-  //模拟数据  TestVideoListBean 只是一个普通的数据模型bean
+       //模拟数据  TestVideoListBean 只是一个普通的数据模型bean
         List<TestVideoListBean> lTestVideoListBeans = new ArrayList<>();
         for (int lI = 0; lI < 20; lI++) {
             TestVideoListBean lTestVideoListBean = new TestVideoListBean();
