@@ -21,6 +21,15 @@
 private ScanVideoPlayView mScanVideoPlayView;
 mScanVideoPlayView = findViewById(R.id.scan_video_play);
 ```
+这里使用的基本数据模型 bean 
+```
+public class TestVideoListBean {
+    public String title;
+    public String imageUrl= "http://tanzi27niu.cdsb.mobi/wps/wp-content/uploads/2017/05/2017-05-17_17-30-43.jpg";
+    public String videoUrl ="http://pic.studyyoun.com/FhphBfdKTOOkukQgzzysl9nUinR4"+"?time="+System.currentTimeMillis();
+    public long length =98000;
+}
+```
 
 ## 3 基本数据列表
 ![](https://github.com/zhaolongs/AndroidBaseLib/blob/master/images/scan_text_list.gif)
@@ -64,12 +73,26 @@ public class TextPageScanAdapter extends ScanBaseRecyclerViewAdapter<TestVideoLi
         mScanVideoPlayView.initPlayListView(lLittleVideoListAdapter);
 
 ```
+item_list_page_data_layout.xml
+```
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="80dp"
+    android:orientation="vertical">
+    <TextView
+        android:id="@+id/test_video_list_page"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+      />
+</LinearLayout>
+```
 
 ## 4 九宫格数据显示封装（支持下拉刷新与上拉加载更多）
 ![九宫格数据显示](https://github.com/zhaolongs/AndroidBaseLib/blob/master/images/scan_gird_list.gif)
 
 ### 4.1 创建数据适配器
-
+与3.1中的适配器基本一样。
 ```java
 public class PicGirdPageScanAdapter extends ScanBaseRecyclerViewAdapter<TestVideoListBean> {
     public static final String TAG = PicGirdPageScanAdapter.class.getSimpleName();
@@ -93,6 +116,7 @@ public class PicGirdPageScanAdapter extends ScanBaseRecyclerViewAdapter<TestVide
 ```
 
 ### 4.2 初使用化显示数据
+与3.2 中列表显示数据不同的是，在调用videoPlayView.initPlayListView（）方法时，参数colum 设置的数据限制显示的列数，如下限制的为3列
 
 ```java
        //模拟数据集合
@@ -117,6 +141,7 @@ public class PicGirdPageScanAdapter extends ScanBaseRecyclerViewAdapter<TestVide
 ## 5 瀑布流数据显示封装 （支持下拉刷新与上拉加载更多）
 
 ### 5.1 创建数据适配器
+在这里，与上面所不同的是，自定义adapter继承于ScanBaseRecyclerViewAdapter后，需要在相关构造方法中调用  super(context, data, layoutId, 2); 方能启动高度可变的holder
 
 ```java
 public class PicStagerPageScanAdapter extends ScanBaseRecyclerViewAdapter<TestVideoListBean> {
@@ -211,4 +236,64 @@ public class PicPageScanAdapter extends ScanBaseRecyclerViewAdapter<TestVideoLis
          */
         videoPlayView.initPlayListView(mLittleVideoListAdapter,1,0,true);
 
+```
+
+## 7 videoPlayView设置下拉刷新与上拉加载更多数据监听器
+
+```java
+//下拉刷新监听
+mVideoPlayView.setOnRefreshDataListener(mOnRefreshDataListener);
+```
+
+```java
+private ScanContact.OnRefreshDataListener mOnRefreshDataListener = new ScanContact.OnRefreshDataListener() {
+        @Override
+        public void onRefresh() {
+            //下拉刷新
+            List<TestVideoListBean> refreshList = new ArrayList<>();
+            for (int lI = 0; lI < 40; lI++) {
+                TestVideoListBean lTestVideoListBean = new TestVideoListBean();
+                lTestVideoListBean.title = System.currentTimeMillis() + " 下拉刷新 ";
+                refreshList.add(lTestVideoListBean);
+            }
+            LogUtils.d("下拉刷新 ");
+            //更新所有的数据
+            mVideoPlayView.refreshVideoList(refreshList);
+            //更新所有的数据 并滑动到第10条数据显示
+            mVideoPlayView.refreshVideoList(refreshList,10);
+        }
+
+        @Override
+        public void onLoadMore() {
+            //上拉加载更多
+            LogUtils.d("上拉加载更多 ");
+            List<TestVideoListBean> moreList = new ArrayList<>();
+            for (int lI = 0; lI < 40; lI++) {
+                TestVideoListBean lTestVideoListBean = new TestVideoListBean();
+                lTestVideoListBean.title = System.currentTimeMillis() + " 上拉加载更多 ";
+                moreList.add(lTestVideoListBean);
+            }
+            mVideoPlayView.addMoreData(moreList);
+        }
+    };
+```
+
+## 8 类拟抖音整页切换时，页面选中监听
+```java
+mVideoPlayView.setOnPageSelectListener(mOnPageSelectListener);
+```
+
+```java
+private ScanContact.OnPageSelectListener mOnPageSelectListener = new ScanContact.OnPageSelectListener() {
+        @Override
+        public void onPageSelected(int position, Object bean, ScanBaseRecyclerViewAdapter adapter, ScanRecyclerViewHolder holder) {
+           //当前显示的页面 position 
+           //bean 当前页面对应的数据模型
+        }
+
+        @Override
+        public void onPageRelease(int position, Object o, ScanBaseRecyclerViewAdapter adapter, ScanRecyclerViewHolder holder) {
+            //从显示到销毁  已销毁的页面 对应的 position
+        }
+    };
 ```
